@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<meta name="description" content="Sealed-bid delivery duels between autonomous bots: live arena, seed replay with log hash, round-robin leaderboard, version comparison, bot interface with JSON log export/import.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb02e'/%3E%3Ctext x='32' y='44' font-size='30' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23141021'%3EBA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">BA</span>
+    <div><h1>BotArena</h1><p>Sealed-bid delivery duels for autonomous bots · deterministic replays</p></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-screen="arena" class="tab">⚔ Arena</button>
+    <button data-screen="replay" class="tab">↺ Replay</button>
+    <button data-screen="leaderboard" class="tab">🏆 Leaderboard</button>
+    <button data-screen="compare" class="tab">⇄ Version compare</button>
+    <button data-screen="developer" class="tab">&lt;/&gt; Developer</button>
+  </nav>
+</header>
+<div class="seedstrip" id="seedstrip"></div>
+<main id="app"></main>
+<footer class="foot">
+  Rules: 30 orders · size 1–5 · ceiling 8–28 · 24 capacity each playing · cost 3/unit ·
+  valid bid: cost &lt; bid ≤ ceiling · lowest valid bid wins · equal bids → Seat A (fixed priority) ·
+  same orders played twice, seats swapped · no valid bid → order goes to nobody.
+</footer>
+<script type="module" src="src/arena-app.js"></script>
+</body>
+</html>
